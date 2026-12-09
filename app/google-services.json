@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1043329759157",
+    "project_id": "cipherchat-android",
+    "storage_bucket": "cipherchat-android.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1043329759157:android:cf936f3f3d43fbbf9dcbfc",
+        "android_client_info": {
+          "package_name": "com.example.cipherchat"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA9uxJ-ysGc8jqp7tPXEoek3pXctZ8S5e0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
