@@ -88,8 +88,11 @@ object FirebaseRepository {
                 try {
                     val authResult = auth.signInWithEmailAndPassword(identifier.lowercase(), pass).await()
                     if (authResult.user?.isEmailVerified == false) {
+                        try {
+                            authResult.user?.sendEmailVerification()
+                        } catch (_: Exception) {}
                         auth.signOut()
-                        return Result.failure(Exception("⚠️ Please verify your email address before logging in."))
+                        return Result.failure(Exception("⚠️ Email not verified yet. A fresh verification link has been sent to your email. Please check your inbox and click it."))
                     }
                     val uid = authResult.user?.uid
                     if (uid != null) {
@@ -124,8 +127,11 @@ object FirebaseRepository {
                 // Final fallback: try signing in directly with Firebase Auth
                 val authResult = auth.signInWithEmailAndPassword(identifier, pass).await()
                 if (authResult.user?.isEmailVerified == false) {
+                    try {
+                        authResult.user?.sendEmailVerification()
+                    } catch (_: Exception) {}
                     auth.signOut()
-                    return Result.failure(Exception("⚠️ Please verify your email address before logging in."))
+                    return Result.failure(Exception("⚠️ Email not verified yet. A fresh verification link has been sent to your email. Please check your inbox and click it."))
                 }
                 val uid = authResult.user?.uid ?: throw Exception("User '@$identifier' not found.")
                 val userDoc = firestore.collection("users").document(uid).get().await()
@@ -140,8 +146,11 @@ object FirebaseRepository {
 
             val result = auth.signInWithEmailAndPassword(targetAuthEmail, pass).await()
             if (result.user?.isEmailVerified == false) {
+                try {
+                    result.user?.sendEmailVerification()
+                } catch (_: Exception) {}
                 auth.signOut()
-                return Result.failure(Exception("⚠️ Please verify your email address before logging in."))
+                return Result.failure(Exception("⚠️ Email not verified yet. A fresh verification link has been sent to your email. Please check your inbox and click it."))
             }
             val uid = result.user?.uid ?: throw Exception("Login failed")
 
